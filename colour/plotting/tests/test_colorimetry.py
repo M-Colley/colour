@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from matplotlib.axes import Axes
+from matplotlib.colors import to_rgba
 from matplotlib.figure import Figure
 
-from colour.colorimetry import SpectralDistribution
+from colour.colorimetry import SpectralDistribution, SpectralShape, sd_blackbody
 from colour.plotting import (
+    CONSTANTS_COLOUR_STYLE,
+    colour_style,
     plot_blackbody_colours,
     plot_blackbody_spectral_radiance,
     plot_multi_cmfs,
@@ -128,6 +131,29 @@ class TestPlotMultiSds:
 
         assert isinstance(figure, Figure)
         assert isinstance(axes, Axes)
+
+        colour_style()
+        blackbody_sds = [
+            sd_blackbody(i, SpectralShape(380, 780, 10))
+            for i in range(1000, 15000, 2000)
+        ]
+        _figure, blackbody_axes = plot_multi_sds(
+            blackbody_sds,
+            plot_kwargs={"use_sd_colours": True, "normalise_sd_colours": True},
+            show=False,
+            **{"axes.facecolor": CONSTANTS_COLOUR_STYLE.colour.average},
+        )
+        assert blackbody_axes.get_facecolor() == to_rgba(
+            CONSTANTS_COLOUR_STYLE.colour.average
+        )
+
+        _figure, default_axes = plot_multi_sds(
+            [sd_1, sd_2],
+            show=False,
+        )
+        assert default_axes.get_facecolor() == to_rgba(
+            CONSTANTS_COLOUR_STYLE.colour.brightest
+        )
 
 
 class TestPlotSingleCmfs:

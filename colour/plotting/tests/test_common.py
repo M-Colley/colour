@@ -110,6 +110,16 @@ class TestOverrideStyle:
                 attest(plt.rcParams["text.color"] == "red")
 
             test_text_color_override()
+
+            @override_style()
+            def test_per_call_override(**_kwargs: object) -> str:
+                """Return active ``axes.facecolor`` inside overridden call."""
+
+                return str(plt.rcParams["axes.facecolor"])
+
+            default_facecolor = str(plt.rcParams["axes.facecolor"])
+            assert test_per_call_override(**{"axes.facecolor": "#808080"}) == "#808080"
+            assert test_per_call_override() == default_facecolor
         finally:
             plt.rcParams["text.color"] = text_color
 

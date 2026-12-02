@@ -356,10 +356,10 @@ def override_style(**kwargs: Any) -> Callable:
         def wrapped(*args: Any, **kwargs: Any) -> Any:
             """Wrap specified function."""
 
-            keywords.update(kwargs)
-
             style_overrides = {
-                key: value for key, value in keywords.items() if key in plt.rcParams
+                key: value
+                for key, value in {**keywords, **kwargs}.items()
+                if key in plt.rcParams
             }
 
             with plt.style.context(style_overrides):

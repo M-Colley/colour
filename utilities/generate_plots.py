@@ -42,6 +42,7 @@ from colour.models import (
 )
 from colour.phenomena.sky.wilkie2021 import SkyDataset_Wilkie2021
 from colour.plotting import (
+    CONSTANTS_COLOUR_STYLE,
     ColourSwatch,
     colour_style,
     plot_automatic_colour_conversion_graph,
@@ -202,6 +203,7 @@ def generate_documentation_plots(output_directory: str) -> None:
             plot_kwargs={"use_sd_colours": True, "normalise_sd_colours": True},
             legend_location="upper right",
             bounding_box=(0, 1250, 0, 2.5e6),
+            **{"axes.facecolor": CONSTANTS_COLOUR_STYLE.colour.average},
             **arguments,
         )[0]
     )
